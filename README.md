@@ -1,7 +1,23 @@
 # Jogo da Velha 3D — Java puro — Meta Quest 3 / Android
 
 Jogo da velha clássico 3×3, **só em Java**, sem Unity, sem Godot, sem Kotlin.
-Pacote `com.rtzd.jogodavelha.java`, versão 1.0, minSdk 29, targetSdk 34, ARM64.
+Pacote `com.rtzd.jogodavelha.java`, versão 1.1, minSdk 29, targetSdk 34, ARM64.
+
+## Novidades da 1.1 — HUD redesenhada
+
+- Visual "dark glass": paineis azul-marinho com cantos arredondados e
+  borda sutil sobre o tabuleiro 3D.
+- Placar em três chips: **X** em ciano, **Empates** em cinza, **O** em
+  âmbar, com números grandes em negrito.
+- Status em pill colorida: sua vez = ciano, vez do O = âmbar, IA
+  pensando = âmbar, vitória = verde, empate = cinza.
+- Modos em controle segmentado: o modo selecionado fica preenchido em
+  ciano com texto branco em negrito.
+- Botões de ação com cantos arredondados e altura mínima de 48dp:
+  **Nova Rodada** (primário, ciano) e **Zerar Placar** (secundário).
+- Painel LAN em cartão próprio, com IP em fonte monoespaçada e campo
+  de IP com fundo arredondado.
+- Tabuleiro 3D com as mesmas cores da HUD: X ciano, O âmbar.
 
 ## O que é — e o que NÃO é
 

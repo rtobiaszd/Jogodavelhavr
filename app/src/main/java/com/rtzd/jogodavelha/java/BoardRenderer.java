@@ -196,13 +196,14 @@ public class BoardRenderer implements GLSurfaceView.Renderer {
     }
 
     private void drawX(float cx, float cy) {
-        // Duas barras cruzadas, em 3D (caixas rotacionadas em Z).
-        drawBoxRotatedZ(cx, cy, 0.12f, 0.78f, 0.17f, 0.17f, 45f, 1f, 0.35f, 0.30f, 1f);
-        drawBoxRotatedZ(cx, cy, 0.12f, 0.78f, 0.17f, 0.17f, -45f, 1f, 0.35f, 0.30f, 1f);
+        // Duas barras cruzadas, em 3D (caixas rotacionadas em Z) — ciano, como o chip X da HUD.
+        drawBoxRotatedZ(cx, cy, 0.12f, 0.78f, 0.17f, 0.17f, 45f, 0.13f, 0.83f, 0.93f, 1f);
+        drawBoxRotatedZ(cx, cy, 0.12f, 0.78f, 0.17f, 0.17f, -45f, 0.13f, 0.83f, 0.93f, 1f);
     }
 
     private void drawO(float cx, float cy) {
-        drawRing(cx, cy, 0.12f, 0.10f, 0.65f, 0.95f, 1f);
+        // Anel 3D — ambar, como o chip O da HUD.
+        drawRing(cx, cy, 0.12f, 0.96f, 0.62f, 0.04f, 1f);
     }
 
     private void drawWinLine(int[] win, float alpha) {
