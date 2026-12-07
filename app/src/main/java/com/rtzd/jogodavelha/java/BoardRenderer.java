@@ -83,6 +83,13 @@ public class BoardRenderer implements GLSurfaceView.Renderer {
     private volatile int viewWidth = 1;
     private volatile int viewHeight = 1;
 
+    // Escala do tabuleiro calculada em onSurfaceChanged: encaixa o
+    // tabuleiro na tela (em retrato ele e mais largo que a faixa visivel;
+    // em paisagem a HUD ocupa topo e base, entao ele precisa caber na
+    // faixa livre do meio). O picking usa a matriz do modelo, entao a
+    // escala nao quebra o toque nas celulas.
+    private volatile float boardScale = 1.0f;
+
     private final Object stateLock = new Object();
     private int[] board = new int[9];
     private int[] winLine = null;
@@ -129,6 +136,16 @@ public class BoardRenderer implements GLSurfaceView.Renderer {
         viewHeight = height;
         float ratio = (float) width / (float) height;
         Matrix.perspectiveM(projMatrix, 0, 50f, ratio, 0.1f, 50f);
+        // Altura visivel aproximada no plano do tabuleiro: ~4,1 unidades
+        // (camera a ~4,4 de distancia, FOV vertical de 50 graus). O
+        // tabuleiro tem ~3,4 de largura/altura com moldura.
+        float fit = Math.min(1.0f, (4.1f * ratio) / 3.6f);
+        if (width > height) {
+            // Paisagem: a HUD ocupa topo e base; sobra ~60% da altura
+            // para o tabuleiro, entao encolhe mais 38%.
+            fit *= 0.62f;
+        }
+        boardScale = fit;
         Matrix.setLookAtM(viewMatrix, 0,
                 0f, 0.7f, 4.4f,   // olho
                 0f, 0f, 0f,        // alvo
@@ -149,6 +166,7 @@ public class BoardRenderer implements GLSurfaceView.Renderer {
         Matrix.translateM(modelMatrix, 0, 0f, bob, 0f);
         Matrix.rotateM(modelMatrix, 0, -18f, 1f, 0f, 0f);
         Matrix.rotateM(modelMatrix, 0, sway, 0f, 1f, 0f);
+        Matrix.scaleM(modelMatrix, 0, boardScale, boardScale, boardScale);
 
         viewCopy = viewMatrix.clone();
         projCopy = projMatrix.clone();

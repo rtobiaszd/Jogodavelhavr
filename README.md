@@ -1,7 +1,26 @@
 # Jogo da Velha 3D — Java puro — Meta Quest 3 / Android
 
 Jogo da velha clássico 3×3, **só em Java**, sem Unity, sem Godot, sem Kotlin.
-Pacote `com.rtzd.jogodavelha.java`, versão 1.1, minSdk 29, targetSdk 34, ARM64.
+Pacote `com.rtzd.jogodavelha.java`, versão 1.2, minSdk 29, targetSdk 34, ARM64.
+
+## Novidades da 1.2 — HUD jogável em paisagem no celular
+
+- **Rotação liberada:** o manifesto não força mais `sensorLandscape`
+  (era isso que travava o celular deitado). O celular agora pode girar
+  para retrato, e a paisagem continua funcionando — no Quest 3, que é
+  paisagem por natureza, nada muda.
+- **HUD compacta em paisagem** (reaplicada a cada rotação): sem o
+  subtítulo, título menor (16sp), chips do placar em linha única
+  (rótulo + número lado a lado, números de 15sp), pill de status
+  menor e com texto curto ("Sua vez (X)", "X venceu!"), botões de
+  modo/ação/LAN com 36dp de altura em vez de 48dp. Em retrato, volta
+  o layout original da 1.1.
+- **Tabuleiro encaixado na faixa livre:** o `BoardRenderer` calcula
+  uma escala em `onSurfaceChanged` — em paisagem o tabuleiro é
+  desenhado com ~62% do tamanho, cabendo entre o painel de cima e o
+  de baixo; em retrato ele também é encolhido o suficiente para não
+  cortar nas laterais. O toque continua funcionando porque o picking
+  usa a mesma matriz do modelo.
 
 ## Novidades da 1.1 — HUD redesenhada
 

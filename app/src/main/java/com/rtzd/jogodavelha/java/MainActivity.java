@@ -1,6 +1,7 @@
 package com.rtzd.jogodavelha.java;
 
 import android.app.Activity;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -79,6 +80,23 @@ public class MainActivity extends Activity {
     private EditText lanIpInput;
     private LinearLayout lanPanel;
     private final List<Button> modeButtons = new ArrayList<Button>();
+    private final List<Button> actionButtons = new ArrayList<Button>();
+    private final List<Button> lanButtons = new ArrayList<Button>();
+    private final List<TextView> scoreLabels = new ArrayList<TextView>();
+    private final List<LinearLayout> scoreChips = new ArrayList<LinearLayout>();
+    private LinearLayout topPanel;
+    private LinearLayout bottomPanel;
+    private LinearLayout scoreRowView;
+    private LinearLayout statusWrapView;
+    private LinearLayout modeRowView;
+    private LinearLayout actionRowView;
+    private LinearLayout lanRowView;
+    private LinearLayout lanRow2View;
+    private TextView titleView;
+    private TextView subtitleView;
+    private TextView lanTitleView;
+    private String lastStatusText = "";
+    private int lastStatusState = STATUS_INFO;
 
     private final TicTacToeLogic logic = new TicTacToeLogic();
     private final Handler handler = new Handler();
@@ -195,76 +213,76 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT));
 
         // ---- topo: titulo, placar em chips e pill de status ----
-        LinearLayout top = new LinearLayout(this);
-        top.setOrientation(LinearLayout.VERTICAL);
-        top.setPadding(dp(20), dp(14), dp(20), dp(14));
-        top.setBackground(panelBg(new float[]{0, 0, 0, 0, dp(20), dp(20), dp(20), dp(20)}));
+        topPanel = new LinearLayout(this);
+        topPanel.setOrientation(LinearLayout.VERTICAL);
+        topPanel.setPadding(dp(20), dp(14), dp(20), dp(14));
+        topPanel.setBackground(panelBg(new float[]{0, 0, 0, 0, dp(20), dp(20), dp(20), dp(20)}));
 
-        TextView title = new TextView(this);
-        title.setText("Jogo da Velha 3D");
-        title.setTextColor(TEXT_PRIMARY);
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);
-        title.setTypeface(Typeface.DEFAULT_BOLD);
-        title.setGravity(Gravity.CENTER);
-        top.addView(title);
+        titleView = new TextView(this);
+        titleView.setText("Jogo da Velha 3D");
+        titleView.setTextColor(TEXT_PRIMARY);
+        titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);
+        titleView.setTypeface(Typeface.DEFAULT_BOLD);
+        titleView.setGravity(Gravity.CENTER);
+        topPanel.addView(titleView);
 
-        TextView subtitle = new TextView(this);
-        subtitle.setText("JAVA PURO  •  ANDROID / QUEST 3");
-        subtitle.setTextColor(TEXT_MUTED);
-        subtitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
-        subtitle.setTypeface(Typeface.DEFAULT_BOLD);
-        subtitle.setGravity(Gravity.CENTER);
-        subtitle.setPadding(0, dp(2), 0, dp(10));
-        top.addView(subtitle);
+        subtitleView = new TextView(this);
+        subtitleView.setText("JAVA PURO  •  ANDROID / QUEST 3");
+        subtitleView.setTextColor(TEXT_MUTED);
+        subtitleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+        subtitleView.setTypeface(Typeface.DEFAULT_BOLD);
+        subtitleView.setGravity(Gravity.CENTER);
+        subtitleView.setPadding(0, dp(2), 0, dp(10));
+        topPanel.addView(subtitleView);
 
         // Placar: tres chips — X (ciano), Empates (cinza), O (ambar).
-        LinearLayout scoreRow = new LinearLayout(this);
-        scoreRow.setOrientation(LinearLayout.HORIZONTAL);
-        scoreXNum = addScoreChip(scoreRow, "X", CYAN);
-        scoreDrawNum = addScoreChip(scoreRow, "EMPATES", GREY);
-        scoreONum = addScoreChip(scoreRow, "O", AMBER);
-        top.addView(scoreRow);
+        scoreRowView = new LinearLayout(this);
+        scoreRowView.setOrientation(LinearLayout.HORIZONTAL);
+        scoreXNum = addScoreChip(scoreRowView, "X", CYAN);
+        scoreDrawNum = addScoreChip(scoreRowView, "EMPATES", GREY);
+        scoreONum = addScoreChip(scoreRowView, "O", AMBER);
+        topPanel.addView(scoreRowView);
 
         // Pill de status, centralizada.
-        LinearLayout statusWrap = new LinearLayout(this);
-        statusWrap.setOrientation(LinearLayout.HORIZONTAL);
-        statusWrap.setGravity(Gravity.CENTER_HORIZONTAL);
-        statusWrap.setPadding(0, dp(10), 0, dp(2));
+        statusWrapView = new LinearLayout(this);
+        statusWrapView.setOrientation(LinearLayout.HORIZONTAL);
+        statusWrapView.setGravity(Gravity.CENTER_HORIZONTAL);
+        statusWrapView.setPadding(0, dp(10), 0, dp(2));
         statusView = new TextView(this);
         statusView.setTextColor(TEXT_PRIMARY);
         statusView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         statusView.setTypeface(Typeface.DEFAULT_BOLD);
         statusView.setGravity(Gravity.CENTER);
         statusView.setPadding(dp(16), dp(8), dp(16), dp(8));
-        statusWrap.addView(statusView);
-        top.addView(statusWrap);
+        statusWrapView.addView(statusView);
+        topPanel.addView(statusWrapView);
 
         FrameLayout.LayoutParams topParams = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         topParams.gravity = Gravity.TOP;
-        root.addView(top, topParams);
+        root.addView(topPanel, topParams);
 
         // ---- base: modos (segmentado), acoes e painel LAN ----
-        LinearLayout bottom = new LinearLayout(this);
-        bottom.setOrientation(LinearLayout.VERTICAL);
-        bottom.setPadding(dp(16), dp(12), dp(16), dp(16));
-        bottom.setBackground(panelBg(new float[]{dp(20), dp(20), dp(20), dp(20), 0, 0, 0, 0}));
+        bottomPanel = new LinearLayout(this);
+        bottomPanel.setOrientation(LinearLayout.VERTICAL);
+        bottomPanel.setPadding(dp(16), dp(12), dp(16), dp(16));
+        bottomPanel.setBackground(panelBg(new float[]{dp(20), dp(20), dp(20), dp(20), 0, 0, 0, 0}));
 
         // Controle segmentado de modos.
-        LinearLayout modeRow = new LinearLayout(this);
-        modeRow.setOrientation(LinearLayout.HORIZONTAL);
-        modeRow.setBackground(roundedBg(SEG_BG, 0, 0, 12));
-        modeRow.setPadding(dp(4), dp(4), dp(4), dp(4));
-        addModeButton(modeRow, "IA Fácil", MODE_IA_FACIL);
-        addModeButton(modeRow, "IA Médio", MODE_IA_MEDIO);
-        addModeButton(modeRow, "2 Jogadores", MODE_DOIS);
-        addModeButton(modeRow, "LAN", MODE_LAN);
-        bottom.addView(modeRow);
+        modeRowView = new LinearLayout(this);
+        modeRowView.setOrientation(LinearLayout.HORIZONTAL);
+        modeRowView.setBackground(roundedBg(SEG_BG, 0, 0, 12));
+        modeRowView.setPadding(dp(4), dp(4), dp(4), dp(4));
+        addModeButton(modeRowView, "IA Fácil", MODE_IA_FACIL);
+        addModeButton(modeRowView, "IA Médio", MODE_IA_MEDIO);
+        addModeButton(modeRowView, "2 Jogadores", MODE_DOIS);
+        addModeButton(modeRowView, "LAN", MODE_LAN);
+        bottomPanel.addView(modeRowView);
 
-        LinearLayout actionRow = new LinearLayout(this);
-        actionRow.setOrientation(LinearLayout.HORIZONTAL);
-        actionRow.setPadding(0, dp(10), 0, 0);
+        actionRowView = new LinearLayout(this);
+        actionRowView.setOrientation(LinearLayout.HORIZONTAL);
+        actionRowView.setPadding(0, dp(10), 0, 0);
         Button newRoundBtn = makeButton("Nova Rodada", new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -276,7 +294,8 @@ public class MainActivity extends Activity {
             }
         });
         stylePrimaryButton(newRoundBtn);
-        actionRow.addView(newRoundBtn, rowParams());
+        actionButtons.add(newRoundBtn);
+        actionRowView.addView(newRoundBtn, rowParams());
         Button clearBtn = makeButton("Zerar Placar", new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -287,8 +306,9 @@ public class MainActivity extends Activity {
             }
         });
         styleSecondaryButton(clearBtn);
-        actionRow.addView(clearBtn, rowParams());
-        bottom.addView(actionRow);
+        actionButtons.add(clearBtn);
+        actionRowView.addView(clearBtn, rowParams());
+        bottomPanel.addView(actionRowView);
 
         // Painel LAN (oculto ate escolher o modo LAN) — cartao proprio.
         lanPanel = new LinearLayout(this);
@@ -302,12 +322,12 @@ public class MainActivity extends Activity {
         lanParams.setMargins(0, dp(12), 0, 0);
         lanPanel.setLayoutParams(lanParams);
 
-        TextView lanTitle = new TextView(this);
-        lanTitle.setText("MULTIPLAYER LAN — MESMA REDE WI-FI");
-        lanTitle.setTextColor(TEXT_MUTED);
-        lanTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
-        lanTitle.setTypeface(Typeface.DEFAULT_BOLD);
-        lanPanel.addView(lanTitle);
+        lanTitleView = new TextView(this);
+        lanTitleView.setText("MULTIPLAYER LAN — MESMA REDE WI-FI");
+        lanTitleView.setTextColor(TEXT_MUTED);
+        lanTitleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+        lanTitleView.setTypeface(Typeface.DEFAULT_BOLD);
+        lanPanel.addView(lanTitleView);
 
         lanIpView = new TextView(this);
         lanIpView.setTextColor(TEXT_PRIMARY);
@@ -317,8 +337,8 @@ public class MainActivity extends Activity {
         lanIpView.setText("Seu IP: " + LanManager.localIp());
         lanPanel.addView(lanIpView);
 
-        LinearLayout lanRow = new LinearLayout(this);
-        lanRow.setOrientation(LinearLayout.HORIZONTAL);
+        lanRowView = new LinearLayout(this);
+        lanRowView.setOrientation(LinearLayout.HORIZONTAL);
         lanIpInput = new EditText(this);
         lanIpInput.setHint("IP do host (ex: 192.168.0.10)");
         lanIpInput.setTextColor(TEXT_PRIMARY);
@@ -328,7 +348,7 @@ public class MainActivity extends Activity {
         lanIpInput.setBackground(roundedBg(FIELD_BG, PANEL_BORDER, 1, 10));
         lanIpInput.setPadding(dp(12), dp(10), dp(12), dp(10));
         lanIpInput.setMinHeight(dp(48));
-        lanRow.addView(lanIpInput, rowParams());
+        lanRowView.addView(lanIpInput, rowParams());
         Button joinBtn = makeButton("Entrar por IP", new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -344,12 +364,13 @@ public class MainActivity extends Activity {
             }
         });
         stylePrimaryButton(joinBtn);
-        lanRow.addView(joinBtn, rowParams());
-        lanPanel.addView(lanRow);
+        lanButtons.add(joinBtn);
+        lanRowView.addView(joinBtn, rowParams());
+        lanPanel.addView(lanRowView);
 
-        LinearLayout lanRow2 = new LinearLayout(this);
-        lanRow2.setOrientation(LinearLayout.HORIZONTAL);
-        lanRow2.setPadding(0, dp(8), 0, 0);
+        lanRow2View = new LinearLayout(this);
+        lanRow2View.setOrientation(LinearLayout.HORIZONTAL);
+        lanRow2View.setPadding(0, dp(8), 0, 0);
         Button hostBtn = makeButton("Criar Sala", new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -363,7 +384,8 @@ public class MainActivity extends Activity {
             }
         });
         stylePrimaryButton(hostBtn);
-        lanRow2.addView(hostBtn, rowParams());
+        lanButtons.add(hostBtn);
+        lanRow2View.addView(hostBtn, rowParams());
         Button discoverBtn = makeButton("Procurar Salas", new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -372,7 +394,8 @@ public class MainActivity extends Activity {
             }
         });
         styleSecondaryButton(discoverBtn);
-        lanRow2.addView(discoverBtn, rowParams());
+        lanButtons.add(discoverBtn);
+        lanRow2View.addView(discoverBtn, rowParams());
         Button leaveBtn = makeButton("Sair da Sala", new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -384,21 +407,22 @@ public class MainActivity extends Activity {
             }
         });
         styleDangerButton(leaveBtn);
-        lanRow2.addView(leaveBtn, rowParams());
-        lanPanel.addView(lanRow2);
+        lanButtons.add(leaveBtn);
+        lanRow2View.addView(leaveBtn, rowParams());
+        lanPanel.addView(lanRow2View);
 
         lanStatusView = new TextView(this);
         lanStatusView.setTextColor(TEXT_MUTED);
         lanStatusView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         lanStatusView.setPadding(0, dp(8), 0, 0);
         lanPanel.addView(lanStatusView);
-        bottom.addView(lanPanel);
+        bottomPanel.addView(lanPanel);
 
         FrameLayout.LayoutParams bottomParams = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         bottomParams.gravity = Gravity.BOTTOM;
-        root.addView(bottom, bottomParams);
+        root.addView(bottomPanel, bottomParams);
 
         setContentView(root);
 
@@ -419,6 +443,127 @@ public class MainActivity extends Activity {
         updateModeButtons();
         refreshUi();
         setStatus("Sua vez (X). Toque em uma casa do tabuleiro.", STATUS_TURN_X);
+        applyOrientationLayout();
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        // A activity declara configChanges="orientation|screenSize", entao
+        // o onCreate nao roda de novo na rotacao: reaplica o layout aqui.
+        applyOrientationLayout();
+    }
+
+    private boolean isLandscape() {
+        return getResources().getConfiguration().orientation
+                == Configuration.ORIENTATION_LANDSCAPE;
+    }
+
+    /**
+     * HUD responsiva: em paisagem o celular tem pouca altura, entao o topo
+     * e a base sao drasticamente compactados (sem subtitulo, numeros e
+     * botoes menores) para o tabuleiro 3D caber na faixa livre do meio.
+     * Em retrato, volta o layout original da v1.1. Chamado no onCreate e
+     * a cada rotacao (onConfigurationChanged).
+     */
+    private void applyOrientationLayout() {
+        boolean land = isLandscape();
+
+        // ---- topo ----
+        titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, land ? 16 : 24);
+        subtitleView.setVisibility(land ? View.GONE : View.VISIBLE);
+        topPanel.setPadding(dp(16), dp(land ? 6 : 14), dp(16), dp(land ? 6 : 14));
+        for (LinearLayout chip : scoreChips) {
+            // Paisagem: rotulo e numero lado a lado (chip baixo); retrato: empilhados.
+            chip.setOrientation(land ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+            chip.setPadding(dp(6), dp(land ? 2 : 6), dp(6), dp(land ? 2 : 6));
+        }
+        for (TextView lbl : scoreLabels) {
+            lbl.setTextSize(TypedValue.COMPLEX_UNIT_SP, land ? 9 : 11);
+            lbl.setPadding(0, 0, dp(land ? 6 : 0), 0);
+        }
+        scoreXNum.setTextSize(TypedValue.COMPLEX_UNIT_SP, land ? 15 : 22);
+        scoreONum.setTextSize(TypedValue.COMPLEX_UNIT_SP, land ? 15 : 22);
+        scoreDrawNum.setTextSize(TypedValue.COMPLEX_UNIT_SP, land ? 15 : 22);
+        statusWrapView.setPadding(0, dp(land ? 4 : 10), 0, dp(land ? 1 : 2));
+        statusView.setTextSize(TypedValue.COMPLEX_UNIT_SP, land ? 12 : 14);
+        statusView.setPadding(dp(land ? 10 : 16), dp(land ? 4 : 8),
+                dp(land ? 10 : 16), dp(land ? 4 : 8));
+
+        // ---- base ----
+        bottomPanel.setPadding(dp(12), dp(land ? 6 : 12), dp(12), dp(land ? 8 : 16));
+        modeRowView.setPadding(dp(3), dp(3), dp(3), dp(3));
+        actionRowView.setPadding(0, dp(land ? 4 : 10), 0, 0);
+        int btnH = dp(land ? 36 : 48);
+        int btnPadV = dp(land ? 2 : 8);
+        for (Button b : modeButtons) {
+            b.setMinHeight(btnH);
+            b.setTextSize(TypedValue.COMPLEX_UNIT_SP, land ? 12 : 13);
+            b.setPadding(dp(6), btnPadV, dp(6), btnPadV);
+        }
+        for (Button b : actionButtons) {
+            b.setMinHeight(btnH);
+            b.setTextSize(TypedValue.COMPLEX_UNIT_SP, land ? 12 : 13);
+            b.setPadding(dp(10), btnPadV, dp(10), btnPadV);
+        }
+        for (Button b : lanButtons) {
+            b.setMinHeight(btnH);
+            b.setTextSize(TypedValue.COMPLEX_UNIT_SP, land ? 12 : 13);
+            b.setPadding(dp(8), btnPadV, dp(8), btnPadV);
+        }
+
+        // ---- painel LAN compacto em paisagem ----
+        lanPanel.setPadding(dp(land ? 10 : 14), dp(land ? 6 : 12),
+                dp(land ? 10 : 14), dp(land ? 6 : 12));
+        lanTitleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, land ? 10 : 11);
+        lanIpView.setTextSize(TypedValue.COMPLEX_UNIT_SP, land ? 12 : 14);
+        lanIpView.setPadding(0, dp(land ? 2 : 6), 0, dp(land ? 4 : 8));
+        lanIpInput.setMinHeight(dp(land ? 36 : 48));
+        lanIpInput.setTextSize(TypedValue.COMPLEX_UNIT_SP, land ? 12 : 14);
+        lanIpInput.setPadding(dp(10), dp(land ? 6 : 10), dp(10), dp(land ? 6 : 10));
+        lanStatusView.setTextSize(TypedValue.COMPLEX_UNIT_SP, land ? 11 : 13);
+        lanRow2View.setPadding(0, dp(land ? 4 : 8), 0, 0);
+
+        // Reaplica o status com o texto curto/longo da orientacao atual.
+        setStatus(lastStatusText, lastStatusState);
+    }
+
+    /** Versao curta do status para a pill em paisagem (menos texto). */
+    private String shortStatus(String text) {
+        if (text == null) {
+            return "";
+        }
+        if (text.startsWith("Sua vez (X). Toque")) {
+            return "Sua vez (X)";
+        }
+        if (text.startsWith("X venceu")) {
+            return "X venceu!";
+        }
+        if (text.startsWith("O venceu")) {
+            return "O venceu!";
+        }
+        if (text.startsWith("Empate")) {
+            return "Empate!";
+        }
+        if (text.startsWith("Nova rodada")) {
+            return "Nova rodada!";
+        }
+        if (text.startsWith("Modo LAN")) {
+            return "Modo LAN";
+        }
+        if (text.startsWith("Oponente saiu")) {
+            return "Oponente saiu.";
+        }
+        if (text.startsWith("Sala criada")) {
+            return "Sala criada.";
+        }
+        if (text.startsWith("Conectado! Você é o X")) {
+            return "Conectado! Você é o X.";
+        }
+        if (text.startsWith("Conectado! Você é o O")) {
+            return "Conectado! Você é o O.";
+        }
+        return text;
     }
 
     // ---------- HUD: construcao ----------
@@ -442,6 +587,7 @@ public class MainActivity extends Activity {
         lbl.setTypeface(Typeface.DEFAULT_BOLD);
         lbl.setGravity(Gravity.CENTER);
         chip.addView(lbl);
+        scoreLabels.add(lbl);
 
         TextView num = new TextView(this);
         num.setText("0");
@@ -451,6 +597,7 @@ public class MainActivity extends Activity {
         num.setGravity(Gravity.CENTER);
         chip.addView(num);
 
+        scoreChips.add(chip);
         row.addView(chip);
         return num;
     }
@@ -495,6 +642,9 @@ public class MainActivity extends Activity {
 
     /** Pill de status: texto + cor de fundo conforme o estado do jogo. */
     private void setStatus(String text, int state) {
+        lastStatusText = text;
+        lastStatusState = state;
+        String shown = isLandscape() ? shortStatus(text) : text;
         int bg;
         switch (state) {
             case STATUS_TURN_X:
@@ -516,7 +666,7 @@ public class MainActivity extends Activity {
                 bg = SLATE;
                 break;
         }
-        statusView.setText(text);
+        statusView.setText(shown);
         statusView.setBackground(pillBg(bg));
     }
 
