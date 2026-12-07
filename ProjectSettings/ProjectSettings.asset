@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 21
+  productGUID: {x: -123456789, y: 123456789, z: -987654321, w: 987654321}
+  AndroidBundleVersionCode: 1
+  AndroidMinSdkVersion: 29
+  AndroidTargetSdkVersion: 34
+  androidTargetArchitectures: 4
+  buildTargetBatching: 1
+  defaultScreenWidth: 1920
+  defaultScreenHeight: 1080
+  defaultScreenWidthWeb: 960
+  defaultScreenHeightWeb: 600
+  m_ActiveColorSpace: 1
+  m_ActiveBuildTarget: 13
+  m_BuildTargetIcons: []
+  m_BuildTargetBatching: []
+  m_BuildTargetGraphicsAPIs: []
+  m_BuildTargetGroup: 0
+  companyName: RTZD
+  productName: Jogo da Velha VR
+  defaultCursor: {fileID: 0}
+  defaultCompanyName: RTZD
+  applicationIdentifier:
+    Android: com.rtzd.jogodavelha.vr
+    Standalone: com.rtzd.jogodavelha.vr
+  scriptingBackend:
+    Android: 1
+  apiCompatibilityLevelPerPlatform:
+    Android: 3
+  activeInputHandler: 1
+  androidSdkVersion: 0
+  m_SupportedAspectRatios:
+    Android: 1
+  m_SplashScreenBackgroundColor: {r: 0.05, g: 0.06, b: 0.1, a: 1}
+  m_ShowUnitySplashScreen: 0
+  m_VulkanEnableLateAcquireImage: 0

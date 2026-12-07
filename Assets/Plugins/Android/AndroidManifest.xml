@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Manifesto Android para o build de release (Quest 3).
+     O Unity gera o manifesto final a partir deste arquivo (Plugins/Android).
+     Requisitos da loja: categoria VR, minSdk 29, targetSdk 34, ARM64. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.rtzd.jogodavelha.vr"
+    android:installLocation="auto"
+    android:versionCode="1"
+    android:versionName="1.0">
+  <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="34" />
+  <uses-feature android:name="android.hardware.vr.headtracking" android:required="true" />
+  <uses-feature android:name="android.hardware.vr.high_performance" android:required="false" />
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+  <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+  <!-- Necessária para a descoberta LAN por broadcast UDP (porta 7778). -->
+  <application
+      android:label="Jogo da Velha VR"
+      android:debuggable="false"
+      android:allowBackup="false">
+    <activity android:name="com.unity3d.player.UnityPlayerActivity"
+        android:label="Jogo da Velha VR"
+        android:screenOrientation="landscape"
+        android:launchMode="singleTask"
+        android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density"
+        android:hardwareAccelerated="false">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+        <category android:name="com.oculus.intent.category.VR" />
+      </intent-filter>
+      <meta-data android:name="unityplayer.SkipPermissionsDialog" android:value="true" />
+      <meta-data android:name="com.oculus.supportedDevices" android:value="quest3|quest2|questpro" />
+    </activity>
+  </application>
+</manifest>
